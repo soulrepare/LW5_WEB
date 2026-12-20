@@ -1,0 +1,109 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  width: 100%;
+  background-color: var(--nav-bg);
+  border-bottom: var(--bw-1) solid var(--nav-border);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--layout-page-max);
+  min-height: var(--nav-height);
+  margin: 0 auto;
+  padding: 0 var(--nav-padding-x);
+  gap: var(--spacing-md);
+}
+
+.site-header__left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+}
+
+.site-header__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+  font-weight: var(--fw-regular);
+  color: var(--nav-text);
+  border-radius: var(--radius-xs);
+  transition: color var(--transition-fast);
+}
+
+.site-header__link:hover {
+  color: var(--nav-text-active);
+}
+
+.site-header__link:focus-visible {
+  outline: var(--bw-2) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.site-header__link--active {
+  font-weight: var(--fw-semibold);
+  color: var(--nav-text-active);
+}
+
+.site-header__link--active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--bw-2);
+  background-color: var(--nav-text-active);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.site-header__mobile-bookings {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--size-touch);
+  min-height: var(--size-touch);
+  color: var(--text-primary);
+  border-radius: var(--radius-control);
+}
+
+.site-header__mobile-bookings:focus-visible {
+  outline: var(--bw-2) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.site-header__mobile-icon {
+  width: var(--layout-icon-md);
+  height: var(--layout-icon-md);
+}
+
+@media (max-width: 768px) {
+  .site-header__inner {
+    min-height: var(--layout-nav-mobile-h);
+    padding: 0 var(--spacing-md);
+  }
+
+  .site-header__nav {
+    display: none;
+  }
+
+  .site-header__mobile-bookings {
+    display: inline-flex;
+  }
+}
