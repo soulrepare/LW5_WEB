@@ -1,0 +1,40 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--layout-tag-min-h);
+  padding: var(--layout-tag-py) var(--tag-padding-x);
+  border-radius: var(--tag-radius);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  border: var(--bw-1) solid transparent;
+}
+
+.tag--neutral {
+  background-color: var(--tag-neutral-bg);
+  color: var(--tag-neutral-text);
+}
+
+.tag--brand {
+  background-color: var(--tag-brand-bg);
+  color: var(--tag-brand-text);
+  border-color: var(--border-default);
+}
+
+.tag--success {
+  background-color: var(--tag-success-bg);
+  color: var(--tag-success-text);
+}
+
+.tag--warning {
+  background-color: var(--tag-warning-bg);
+  color: var(--tag-warning-text);
+  border-color: var(--border-default);
+}
+
+.tag--danger {
+  background-color: var(--tag-danger-bg);
+  color: var(--tag-danger-text);
+  border-color: var(--input-border-error);
+}
