@@ -1,0 +1,432 @@
+/* ==========================================================================
+   Еталон — Дизайн-токени (експорт із Figma «01 Tokens», Лаб 4)
+   Файл Figma: https://www.figma.com/design/kOXDcXdm71HOXBSWSLi4RK/
+   Архітектура: 1 Primitives (72) → 2 Semantic (53, Light/Dark) → 3 Component (112)
+   + 13 типографічних стилів на Vollkorn і метрики макета Home (1440 / 360 px).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. PRIMITIVES (72 змінні з Figma)
+   Змінивши рядок тут — зміна автоматично розповсюджується на весь додаток.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color: Neutral (pure monochrome) */
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f2f2f2;
+  --color-neutral-200: #dfdfdf;
+  --color-neutral-300: #c6c6c6;
+  --color-neutral-400: #999999;
+  --color-neutral-500: #6b6b6b;
+  --color-neutral-600: #4d4d4d;
+  --color-neutral-700: #333333;
+  --color-neutral-800: #1f1f1f;
+  --color-neutral-900: #141414;
+  --color-neutral-950: #0a0a0a;
+
+  /* Color: Brand (monochrome ramp) */
+  --color-brand-50: #f2f2f2;
+  --color-brand-100: #e3e3e3;
+  --color-brand-200: #cccccc;
+  --color-brand-300: #e5e5e5;
+  --color-brand-400: #999999;
+  --color-brand-500: #4d4d4d;
+  --color-brand-600: #141414;
+  --color-brand-700: #2a2a2a;
+  --color-brand-800: #000000;
+  --color-brand-900: #1a1a1a;
+
+  /* Color: Amber (monochrome feedback tier) */
+  --color-amber-100: #ececec;
+  --color-amber-300: #e0e0e0;
+  --color-amber-500: #595959;
+  --color-amber-700: #2b2b2b;
+  --color-amber-900: #222222;
+
+  /* Color: Red (monochrome feedback tier) */
+  --color-red-50: #f2f2f2;
+  --color-red-300: #ededed;
+  --color-red-500: #141414;
+  --color-red-700: #111111;
+  --color-red-900: #262626;
+
+  /* Color: Green (monochrome feedback tier) */
+  --color-green-50: #f4f4f4;
+  --color-green-300: #efefef;
+  --color-green-600: #262626;
+  --color-green-700: #1a1a1a;
+  --color-green-900: #1c1c1c;
+
+  /* Color: Blue (monochrome feedback tier) */
+  --color-blue-50: #f5f5f5;
+  --color-blue-300: #ffffff;
+  --color-blue-500: #141414;
+  --color-blue-700: #1f1f1f;
+  --color-blue-900: #1e1e1e;
+
+  /* Color: Overlay */
+  --color-overlay: rgba(10, 10, 10, 0.56);
+
+  /* Spacing primitives */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+
+  /* Radius primitives */
+  --r-4: 4px;
+  --r-8: 8px;
+  --r-12: 12px;
+  --r-16: 16px;
+  --r-999: 999px;
+
+  /* Size primitives */
+  --sz-24: 24px;
+  --sz-40: 40px;
+  --sz-44: 44px;
+  --sz-48: 48px;
+  --sz-72: 72px;
+  --sz-1280: 1280px;
+
+  /* Font-size primitives */
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-24: 24px;
+  --fs-32: 32px;
+  --fs-40: 40px;
+  --fs-48: 48px;
+
+  /* Line-height primitives (13 Vollkorn text styles) */
+  --lh-16: 16px;
+  --lh-20: 20px;
+  --lh-24: 24px;
+  --lh-28: 28px;
+  --lh-32: 32px;
+  --lh-40: 40px;
+  --lh-48: 48px;
+  --lh-56: 56px;
+
+  /* Typography family, weights, tracking */
+  --font-family-base: 'Vollkorn', Georgia, serif;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --ls-normal: 0;
+  --ls-overline: 0.08em;
+
+  /* Border, focus & transition primitives */
+  --bw-1: 1px;
+  --bw-1-5: 1.5px;
+  --bw-2: 2px;
+  --focus-offset: 2px;
+  --transition-fast: 150ms ease;
+
+  /* Layout metrics matching Figma 03 Desktop (1440 px) & 04 Mobile (360 px) */
+  --layout-page-max: 1440px;
+  --layout-content-max: 1248px;
+  --layout-hero-media-w: 560px;
+  --layout-hero-media-h: 420px;
+  --layout-hero-media-mobile-h: 168px;
+  --layout-hero-gap: 64px;
+  --layout-hero-left-w: 624px;
+  --layout-card-media-h: 160px;
+  --layout-card-media-mobile-h: 160px;
+  --layout-nav-mobile-h: 56px;
+  --layout-tabbar-h: 64px;
+  --layout-logo-mark-w: 36px;
+  --layout-logo-mark-h: 24px;
+  --layout-icon-sm: 16px;
+  --layout-icon-md: 20px;
+  --layout-footer-brand-w: 360px;
+  --layout-footer-col-gap: 64px;
+  --layout-tag-min-h: 28px;
+  --layout-tag-py: 4px;
+  --layout-space-20: 20px;
+  --layout-space-2: 2px;
+  --z-sticky: 20;
+  --z-tabbar: 30;
+  --shadow-none: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. SEMANTIC — LIGHT MODE (53 змінні з Figma)
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --bg-page: var(--color-neutral-50);
+  --bg-surface: var(--color-neutral-0);
+  --bg-raised: var(--color-neutral-0);
+  --bg-subtle: var(--color-neutral-100);
+  --bg-hover: var(--color-neutral-100);
+  --bg-overlay: var(--color-overlay);
+
+  /* Text */
+  --text-primary: var(--color-neutral-900);
+  --text-secondary: var(--color-neutral-600);
+  --text-muted: var(--color-neutral-500);
+  --text-inverse: var(--color-neutral-0);
+  --text-brand: var(--color-neutral-900);
+
+  /* Borders & Focus */
+  --border-default: var(--color-neutral-200);
+  --border-strong: var(--color-neutral-500);
+  --focus-ring: var(--color-neutral-950);
+
+  /* Actions */
+  --action-primary: var(--color-neutral-900);
+  --action-primary-hover: var(--color-neutral-700);
+  --action-primary-pressed: var(--color-neutral-950);
+  --action-on-primary: var(--color-neutral-0);
+  --action-secondary-hover: var(--color-neutral-100);
+  --action-secondary-pressed: var(--color-neutral-200);
+
+  /* Feedback */
+  --feedback-success-bg: var(--color-green-50);
+  --feedback-success-text: var(--color-green-700);
+  --feedback-danger-bg: var(--color-red-50);
+  --feedback-danger-text: var(--color-red-700);
+  --feedback-danger-border: var(--color-red-500);
+  --feedback-warning-bg: var(--color-amber-100);
+  --feedback-warning-text: var(--color-amber-700);
+  --feedback-info-bg: var(--color-blue-50);
+  --feedback-info-text: var(--color-blue-700);
+
+  /* States */
+  --state-disabled-bg: var(--color-neutral-100);
+  --state-disabled-text: var(--color-neutral-400);
+  --state-disabled-border: var(--color-neutral-200);
+  --state-skeleton: var(--color-neutral-100);
+  --state-skeleton-hi: var(--color-neutral-200);
+
+  /* Spacing semantic aliases */
+  --spacing-xs: var(--space-4);
+  --spacing-sm: var(--space-8);
+  --spacing-md: var(--space-16);
+  --spacing-lg: var(--space-24);
+  --spacing-xl: var(--space-32);
+  --spacing-2xl: var(--space-48);
+  --spacing-3xl: var(--space-64);
+  --spacing-4xl: var(--space-96);
+
+  /* Radius semantic aliases */
+  --radius-xs: var(--r-4);
+  --radius-control: var(--r-8);
+  --radius-card: var(--r-12);
+  --radius-modal: var(--r-16);
+  --radius-pill: var(--r-999);
+
+  /* Size semantic aliases */
+  --size-touch: var(--sz-44);
+  --size-control: var(--sz-48);
+  --size-control-sm: var(--sz-40);
+  --size-nav: var(--sz-72);
+  --size-check: var(--sz-24);
+  --size-container: var(--sz-1280);
+}
+
+/* --------------------------------------------------------------------------
+   2. SEMANTIC — DARK MODE (перемикається атрибутом data-theme="dark" на <html>)
+   -------------------------------------------------------------------------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --bg-page: var(--color-neutral-950);
+  --bg-surface: var(--color-neutral-900);
+  --bg-raised: var(--color-neutral-800);
+  --bg-subtle: var(--color-neutral-800);
+  --bg-hover: var(--color-neutral-700);
+  --bg-overlay: var(--color-overlay);
+
+  /* Text */
+  --text-primary: var(--color-neutral-50);
+  --text-secondary: var(--color-neutral-300);
+  --text-muted: var(--color-neutral-400);
+  --text-inverse: var(--color-neutral-950);
+  --text-brand: var(--color-neutral-0);
+
+  /* Borders & Focus */
+  --border-default: var(--color-neutral-700);
+  --border-strong: var(--color-neutral-400);
+  --focus-ring: var(--color-neutral-0);
+
+  /* Actions */
+  --action-primary: var(--color-neutral-0);
+  --action-primary-hover: var(--color-neutral-200);
+  --action-primary-pressed: var(--color-neutral-300);
+  --action-on-primary: var(--color-neutral-950);
+  --action-secondary-hover: var(--color-neutral-800);
+  --action-secondary-pressed: var(--color-neutral-700);
+
+  /* Feedback */
+  --feedback-success-bg: var(--color-green-900);
+  --feedback-success-text: var(--color-green-300);
+  --feedback-danger-bg: var(--color-red-900);
+  --feedback-danger-text: var(--color-red-300);
+  --feedback-danger-border: var(--color-red-300);
+  --feedback-warning-bg: var(--color-amber-900);
+  --feedback-warning-text: var(--color-amber-300);
+  --feedback-info-bg: var(--color-blue-900);
+  --feedback-info-text: var(--color-blue-300);
+
+  /* States */
+  --state-disabled-bg: var(--color-neutral-800);
+  --state-disabled-text: var(--color-neutral-500);
+  --state-disabled-border: var(--color-neutral-700);
+  --state-skeleton: var(--color-neutral-800);
+  --state-skeleton-hi: var(--color-neutral-700);
+}
+
+/* --------------------------------------------------------------------------
+   3. COMPONENT TOKENS (112 змінних з Figma — посилаються лише на Semantic)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Button (20) */
+  --button-primary-bg: var(--action-primary);
+  --button-primary-bg-hover: var(--action-primary-hover);
+  --button-primary-bg-pressed: var(--action-primary-pressed);
+  --button-primary-text: var(--action-on-primary);
+  --button-secondary-bg: var(--bg-surface);
+  --button-secondary-bg-hover: var(--action-secondary-hover);
+  --button-secondary-bg-pressed: var(--action-secondary-pressed);
+  --button-secondary-border: var(--action-primary);
+  --button-secondary-text: var(--text-brand);
+  --button-ghost-text: var(--text-brand);
+  --button-ghost-bg-hover: var(--action-secondary-hover);
+  --button-ghost-bg-pressed: var(--action-secondary-pressed);
+  --button-disabled-bg: var(--state-disabled-bg);
+  --button-disabled-text: var(--state-disabled-text);
+  --button-disabled-border: var(--state-disabled-border);
+  --button-focus-ring: var(--focus-ring);
+  --button-radius: var(--radius-control);
+  --button-height: var(--size-control);
+  --button-padding-x: var(--spacing-lg);
+  --button-gap: var(--spacing-sm);
+
+  /* Input (17) */
+  --input-bg: var(--bg-surface);
+  --input-border: var(--border-strong);
+  --input-border-hover: var(--text-primary);
+  --input-border-focus: var(--focus-ring);
+  --input-border-error: var(--feedback-danger-border);
+  --input-text: var(--text-primary);
+  --input-placeholder: var(--text-muted);
+  --input-label: var(--text-primary);
+  --input-helper: var(--text-secondary);
+  --input-error-text: var(--feedback-danger-text);
+  --input-disabled-bg: var(--state-disabled-bg);
+  --input-disabled-text: var(--state-disabled-text);
+  --input-disabled-border: var(--state-disabled-border);
+  --input-radius: var(--radius-control);
+  --input-height: var(--size-control);
+  --input-padding-x: var(--spacing-md);
+  --input-gap: var(--spacing-xs);
+
+  /* Checkbox (7) */
+  --checkbox-bg: var(--bg-surface);
+  --checkbox-border: var(--border-strong);
+  --checkbox-checked-bg: var(--action-primary);
+  --checkbox-check: var(--action-on-primary);
+  --checkbox-radius: var(--radius-xs);
+  --checkbox-size: var(--size-check);
+  --checkbox-label: var(--text-primary);
+
+  /* Chip (8) */
+  --chip-bg: var(--bg-surface);
+  --chip-border: var(--border-strong);
+  --chip-text: var(--text-primary);
+  --chip-selected-bg: var(--action-primary);
+  --chip-selected-text: var(--action-on-primary);
+  --chip-radius: var(--radius-pill);
+  --chip-height: var(--size-touch);
+  --chip-padding-x: var(--spacing-md);
+
+  /* Tag (12) */
+  --tag-neutral-bg: var(--bg-subtle);
+  --tag-neutral-text: var(--text-secondary);
+  --tag-success-bg: var(--feedback-success-bg);
+  --tag-success-text: var(--feedback-success-text);
+  --tag-warning-bg: var(--feedback-warning-bg);
+  --tag-warning-text: var(--feedback-warning-text);
+  --tag-danger-bg: var(--feedback-danger-bg);
+  --tag-danger-text: var(--feedback-danger-text);
+  --tag-brand-bg: var(--action-secondary-hover);
+  --tag-brand-text: var(--text-brand);
+  --tag-radius: var(--radius-pill);
+  --tag-padding-x: var(--spacing-sm);
+
+  /* Card (8) */
+  --card-bg: var(--bg-raised);
+  --card-border: var(--border-default);
+  --card-radius: var(--radius-card);
+  --card-padding: var(--spacing-md);
+  --card-gap: var(--spacing-sm);
+  --card-title: var(--text-primary);
+  --card-meta: var(--text-secondary);
+  --card-media-bg: var(--bg-subtle);
+
+  /* Alert (10) */
+  --alert-info-bg: var(--feedback-info-bg);
+  --alert-info-text: var(--feedback-info-text);
+  --alert-success-bg: var(--feedback-success-bg);
+  --alert-success-text: var(--feedback-success-text);
+  --alert-warning-bg: var(--feedback-warning-bg);
+  --alert-warning-text: var(--feedback-warning-text);
+  --alert-danger-bg: var(--feedback-danger-bg);
+  --alert-danger-text: var(--feedback-danger-text);
+  --alert-radius: var(--radius-control);
+  --alert-padding: var(--spacing-md);
+
+  /* Modal (7) */
+  --modal-bg: var(--bg-raised);
+  --modal-border: var(--border-default);
+  --modal-radius: var(--radius-modal);
+  --modal-padding: var(--spacing-lg);
+  --modal-gap: var(--spacing-md);
+  --modal-title: var(--text-primary);
+  --modal-scrim: var(--bg-overlay);
+
+  /* Nav / Header (6) */
+  --nav-bg: var(--bg-surface);
+  --nav-border: var(--border-default);
+  --nav-text: var(--text-secondary);
+  --nav-text-active: var(--text-brand);
+  --nav-height: var(--size-nav);
+  --nav-padding-x: var(--spacing-xl);
+
+  /* Tab Bar (5) */
+  --tabbar-bg: var(--bg-surface);
+  --tabbar-border: var(--border-default);
+  --tabbar-text: var(--text-secondary);
+  --tabbar-text-active: var(--text-brand);
+  --tabbar-item-height: var(--size-touch);
+
+  /* Footer (4) */
+  --footer-bg: var(--bg-subtle);
+  --footer-text: var(--text-secondary);
+  --footer-title: var(--text-primary);
+  --footer-padding: var(--spacing-2xl);
+
+  /* Skeleton (3) */
+  --skeleton-base: var(--state-skeleton);
+  --skeleton-highlight: var(--state-skeleton-hi);
+  --skeleton-radius: var(--radius-control);
+
+  /* Empty State (5) */
+  --empty-icon-bg: var(--action-secondary-hover);
+  --empty-icon: var(--text-brand);
+  --empty-title: var(--text-primary);
+  --empty-text: var(--text-secondary);
+  --empty-gap: var(--spacing-md);
+}
