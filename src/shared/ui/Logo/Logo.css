@@ -1,0 +1,31 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--text-primary);
+  border-radius: var(--radius-control);
+  transition: opacity var(--transition-fast);
+}
+
+.logo:hover {
+  opacity: 0.8;
+}
+
+.logo:focus-visible {
+  outline: var(--bw-2) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.logo__mark {
+  width: var(--layout-logo-mark-w);
+  height: var(--layout-logo-mark-h);
+  flex-shrink: 0;
+}
+
+.logo__wordmark {
+  font-family: var(--font-family-base);
+  font-size: var(--fs-20);
+  line-height: var(--lh-28);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
