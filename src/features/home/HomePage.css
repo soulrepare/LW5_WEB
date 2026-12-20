@@ -1,0 +1,103 @@
+.home-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--bg-page);
+}
+
+.hero {
+  width: 100%;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, var(--layout-hero-left-w)) minmax(
+      0,
+      var(--layout-hero-media-w)
+    );
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--layout-hero-gap);
+  max-width: var(--layout-page-max);
+  margin: 0 auto;
+  padding: var(--spacing-3xl) var(--spacing-4xl);
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+}
+
+.hero__overline {
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-overline);
+  text-transform: uppercase;
+  color: var(--text-brand);
+}
+
+.hero__title {
+  font-size: var(--fs-48);
+  line-height: var(--lh-56);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+}
+
+.hero__subtitle {
+  font-size: var(--fs-18);
+  line-height: var(--lh-28);
+  color: var(--text-secondary);
+}
+
+.hero__media {
+  width: 100%;
+  height: var(--layout-hero-media-h);
+  border-radius: var(--radius-modal);
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+}
+
+.hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1024px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    padding: var(--spacing-xl);
+    gap: var(--spacing-xl);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero__inner {
+    padding: var(--layout-space-20) var(--spacing-md) var(--spacing-lg);
+    gap: var(--spacing-sm);
+  }
+
+  /* Match Lab 4 Home / Mobile: photo appears above headline */
+  .hero__media {
+    order: -1;
+    height: var(--layout-hero-media-mobile-h);
+    border-radius: var(--radius-card);
+  }
+
+  .hero__content {
+    gap: var(--spacing-sm);
+  }
+
+  .hero__title {
+    font-size: var(--fs-32);
+    line-height: var(--lh-40);
+  }
+
+  .hero__subtitle {
+    font-size: var(--fs-14);
+    line-height: var(--lh-20);
+  }
+}
