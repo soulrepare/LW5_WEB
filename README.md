@@ -1,92 +1,87 @@
-# Еталон — онлайн-бронювання занять у спортзалі (Лаб 5 · Частина 1)
+# Еталон
 
-Основа фронтенду на **React + TypeScript + Vite**, побудована безпосередньо за дизайн-системою з лабораторної роботи 4. Між макетом і кодом немає розриву: усі кольори, відступи, радіуси, розміри та кеглі винесено в один файл CSS-змінних [`src/styles/tokens.css`](src/styles/tokens.css).
+Перша частина вебдодатку для онлайн-бронювання занять у спортзалі, зверстана на React, TypeScript і Vite за макетом із лабораторної 4. Зараз тут реалізована основа: дизайн-токени, базові компоненти, шапка, перший екран, підвал і мобільна нижня навігація. Серверних запитів і решти сторінок поки немає.
 
-## Посилання на макет Figma
+Макет у Figma: https://www.figma.com/design/kOXDcXdm71HOXBSWSLi4RK/
 
-- **Figma (Лаб 4):** [Еталон — Лаб 4 — Дизайн-система](https://www.figma.com/design/kOXDcXdm71HOXBSWSLi4RK/)
-
-## Команда запуску
+## Запуск локально
 
 ```bash
 npm install
 npm run dev
 ```
 
-Додаткові команди:
+У Windows PowerShell, якщо блокується `npm.ps1`, команди можна запускати через `npm.cmd`.
 
-```bash
-npm run build        # перевірка TypeScript та збірка production-версії
-npm run preview      # локальний перегляд зібраного dist/
-npm run lint:tokens  # перевірка, що поза tokens.css немає хардкоду кольорів, відступів, радіусів і кеглів
-```
+Інші команди з `package.json`:
 
-*(На Windows PowerShell за обмеженої Execution Policy можна запускати через `npm.cmd`.)*
+- `npm run build` - перевірка типів TypeScript і збірка в `dist/`
+- `npm run preview` - локальний перегляд зібраної версії
+- `npm run lint:tokens` - перевірка, що поза `src/styles/tokens.css` немає захардкоджених кольорів, відступів, радіусів чи кеглів
 
-## Що зроблено
+## Токени і теми
 
-- **Дизайн-токени ([`src/styles/tokens.css`](src/styles/tokens.css)):**
-  - **1 · Primitives** — **72** змінні (чиста чорно-біла монохромна палітра, шкали відступів, радіусів, розмірів, кеглів і висот рядків для **13** текстових стилів `Vollkorn`).
-  - **2 · Semantic** — **53** змінні з режимами **`light`** і **`dark`**, які посилаються на первинні.
-  - **3 · Component** — **112** змінних компонентів (`button`, `input`, `checkbox`, `chip`, `tag`, `card`, `alert`, `modal`, `nav`, `tabbar`, `footer`, `skeleton`, `empty`), які посилаються на семантичні.
-  - Перемикання теми виконується **одним атрибутом** `data-theme="light" | "dark"` на `<html>` через перемикач **`ThemeToggle`** у шапці (із збереженням у `localStorage`).
-  - Автоматичний аудит `npm run lint:tokens` підтверджує: **0** захардкоджених кольорів, відступів, радіусів і кеглів поза `src/styles/tokens.css`.
-- **Компоненти з бібліотеки Лаб 4** (окремі файли, іменований експорт, назви збігаються з макетом, варіанти через props):
-  - `Logo` (`src/shared/ui/Logo/Logo.tsx`) — векторна гантель (`currentColor`, чорна у Light / біла у Dark) + `Еталон` на `Vollkorn`. Використовується у **двох місцях**: `Header` і `Footer`.
-  - `Button` (`src/shared/ui/Button/Button.tsx`) — варіанти `primary | secondary | ghost`, стани default / hover / `:focus-visible` (видиме кільце `2 px`) / active / disabled; приймає `children`.
-  - `Input` (`src/shared/ui/Input/Input.tsx`) — стани default / hover / `:focus-visible` / error / disabled, пов’язані `<label>` і `aria-describedby`.
-  - `Select` (`src/shared/ui/Select/Select.tsx`) — доступний нативний `<select>` зі станами default / hover / `:focus-visible` / disabled.
-  - `Tag` (`src/shared/ui/Tag/Tag.tsx`) — види `neutral | brand | success | warning | danger`.
-  - `Header`, `Footer`, `TabBar` (`src/shared/layout/`).
-  - `ClassCard` (`src/features/classes/ClassCard.tsx`) — варіанти `grid | row`, **іменований слот `media`** та `children` (відповідає слоту `Media` у Figma).
-  - `Step` (`src/features/onboarding/Step.tsx`).
-- **Шапка й перший екран (`HomePage`):** зверстані за макетом на **1440 px** (`scrollWidth === 1440`, висота `1760 px` vs `1759 px` у Figma) і **360 px** (`scrollWidth === 360`, без горизонтального скролу), з реальними українськими текстами та оригінальними фотографіями з `LW3`.
-- **Чого свідомо не робили (частина 2 / Лаб 6):** підключення даних із сервера, решта екранів (`Schedule`, `Class`, `Confirmation`, модалки), деплой.
+Усі значення з першої сторінки макета перенесені в `src/styles/tokens.css` у три рівні: 72 первинні змінні (`--color-*`, `--space-*`, `--r-*`, `--sz-*`, `--fs-*`), 53 семантичні змінні для світлої та темної тем і 112 компонентних змінних, які посилаються лише на семантичні. Основний шрифт у проєкті - Vollkorn (400, 600, 700).
 
-## Структура репозиторію (змішана: спільні блоки + фічі)
+Темна тема перемикається зміною атрибута `data-theme="light" | "dark"` на елементі `<html>`. Перемикач винесений у шапку (`ThemeToggle`), обрана тема зберігається в `localStorage`. Скрипт `scripts/check-tokens.mjs` стежить, щоб у компонентах і стилях не з'являлися сирі значення кольорів, `px` чи `rem` поза файлом токенів.
+
+## Компоненти
+
+Компоненти розкладені по окремих папках і експортуються іменованим експортом. Усі стилі беруться зі змінних:
+
+- `Logo` - векторна гантель на `currentColor` (чорна у світлій темі, біла у темній) і напис "Еталон". Стоїть у двох місцях: у `Header` і в `Footer`.
+- `Button` - варіанти `primary`, `secondary`, `ghost`, приймає `children`. Має стани звичайний, наведення, видимий `:focus-visible`, натиснутий і вимкнений.
+- `Input` - текстове поле з `<label>`, підказкою, станом помилки (`aria-invalid`, `aria-describedby`), фокусом і вимкненим станом.
+- `Select` - нативний `<select>` із власною стрілкою та всіма основними станами.
+- `Tag` - компактні мітки видів `neutral`, `brand`, `success`, `warning`, `danger`.
+- `ClassCard` - картка заняття у варіантах `grid` і `row` з іменованим слотом `media` і `children` для нижнього блоку.
+- `Step` - картка кроку в блоці "Як це працює".
+- `Header`, `Footer`, `TabBar` - спільний каркас сторінки. На ширині до 768 px шапка спрощується, футер складається в одну колонку, а внизу з'являється `TabBar` із висотою елементів від 44 px.
+
+## Структура папок
 
 ```text
 src/
-├── app/                 # Коренева композиція App
-├── styles/              # tokens.css (3 рівні змінних) та reset.css
-├── assets/images/       # Оригінальні фотографії з LW3
-├── shared/
-│   ├── ui/              # Logo, Button, Input, Select, Tag
-│   └── layout/          # Header, Footer, TabBar
-└── features/
-    ├── theme/           # useTheme (data-theme), ThemeToggle
-    ├── booking/         # QuickSearch
-    ├── classes/         # ClassCard (media slot), PopularClasses, classesData
-    ├── onboarding/      # Step, HowItWorks, stepsData
-    └── home/            # HomePage (1440 px / 360 px)
+  app/                 кореневий компонент App
+  styles/              tokens.css (3 рівні змінних) і reset.css
+  assets/images/       фотографії занять із LW3
+  shared/
+    ui/                Logo, Button, Input, Select, Tag
+    layout/            Header, Footer, TabBar
+  features/
+    theme/             useTheme і ThemeToggle
+    booking/           QuickSearch (форма з трьома Select і кнопкою)
+    classes/           ClassCard, PopularClasses, classesData
+    onboarding/        Step, HowItWorks, stepsData
+    home/              HomePage (1440 px і 360 px)
 scripts/
-└── check-tokens.mjs     # Автоматична перевірка відсутності хардкоду
-docs/comparison/         # Знімки порівняння макета й реалізації
+  check-tokens.mjs     перевірка токенів
+docs/comparison/       знімки порівняння макета та реалізації
 ```
 
-## Доказ відповідності (Макет Figma vs Реалізація React)
+На десктопі сторінка верстається під 1440 px (висота збігається з макетом майже піксель у піксель: 1760 px проти 1759 px у Figma). На мобільній ширині 360 px горизонтального скролу немає, фото героя піднімається над заголовком, селекти пошуку й картки занять стають у стовпчик.
 
-### Десктоп — 1440 px
+## Порівняння з макетом
+
+Десктоп (1440 px):
 
 ![Порівняння Desktop: Figma і React](docs/comparison/desktop-compare.png)
 
-### Мобільна версія — 360 px
+Мобільна версія (360 px):
 
 ![Порівняння Mobile: Figma і React](docs/comparison/mobile-compare.png)
 
-### Темна тема (перемикання `data-theme="dark"` кнопкою у шапці)
+Темна тема:
 
 | Desktop Dark (1440 px) | Mobile Dark (360 px) |
 | --- | --- |
 | ![Desktop Dark](docs/comparison/react-desktop-dark.png) | ![Mobile Dark](docs/comparison/react-mobile-dark.png) |
 
-### Де ми свідомо відійшли від макета і чому
+У шапці додано перемикач теми світла/темна, якого не було в макеті лабораторної 4, щоб змінювати тему через один атрибут `data-theme` на кореневому елементі. У мобільній версії показано всі 4 картки популярних занять (замість 3 у прикладі `Home / Mobile`) і використано нативні елементи `<select>` та `<button>` із тонкою верхньою рамкою у футері для однакової структури даних і кращої доступності.
 
-У шапці додано перемикач теми `Light / Dark`, якого не було у статичному макеті Лаб 4, щоб тема перемикалася зміною одного атрибута `data-theme` на кореневому елементі `<html>` без перемальовування компонентів. У мобільній версії відображено всі 4 картки популярних занять (замість 3 у прикладі `Home / Mobile`) і використано нативні HTML-елементи `<select>` та `<button>` із тонкою лінією `border-top` у підвалі для кращої доступності, семантики й однакового переліку даних між десктопом і телефоном.
+## Для швидкої перевірки на захисті
 
-## Швидкий сценарій для захисту (3 хв)
-
-1. **Перемикання теми:** натиснути кнопку **«Темна / Світла»** у шапці → в DevTools видно зміну `<html data-theme="light">` ↔ `<html data-theme="dark">`.
-2. **Файл токенів:** відкрити [`src/styles/tokens.css`](src/styles/tokens.css) → змінити один рядок (наприклад `--color-neutral-900`) і показати, що оновився весь інтерфейс; запустити `npm run lint:tokens`.
-3. **Один компонент у двох місцях:** `Logo` у `Header` і `Footer` (або `Button` у `QuickSearch` і `PopularClasses` / `Tag` у всіх 4 `ClassCard`).
-4. **Мобільна ширина:** звузити вікно до **360 px** → фото переходить над заголовок, селекти стають у стовпчик, картки — в одну колонку, з’являється нижній `TabBar` (`min-height: 44px`).
+- Натиснути кнопку "Темна / Світла" у шапці і подивитися в DevTools на атрибут `data-theme` у `<html>`.
+- Змінити будь-який примітивний колір у `src/styles/tokens.css` (наприклад, `--color-neutral-900`) і перевірити, що оновилися всі відповідні елементи.
+- Показати повторне використання `Logo` у `Header` і `Footer` (або `Tag` у картках `PopularClasses`).
+- Звузити вікно до 360 px і перевірити перебудову героя, пошуку, карток та появу нижнього `TabBar`.
