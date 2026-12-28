@@ -25,6 +25,7 @@
 }
 
 .site-header__nav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--spacing-xl);
@@ -34,6 +35,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  gap: var(--spacing-xs);
   min-height: var(--size-touch);
   font-size: var(--fs-16);
   line-height: var(--lh-24);
@@ -57,14 +59,38 @@
   color: var(--nav-text-active);
 }
 
-.site-header__link--active::after {
-  content: '';
+.site-header__indicator {
   position: absolute;
   left: 0;
-  right: 0;
   bottom: 0;
   height: var(--bw-2);
+  border-radius: var(--radius-pill);
   background-color: var(--nav-text-active);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--transition-indicator),
+    width var(--transition-indicator),
+    opacity var(--transition-fast);
+}
+
+.site-header__indicator--visible {
+  opacity: 1;
+}
+
+.site-header__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--layout-icon-md);
+  height: var(--layout-icon-md);
+  padding: 0 var(--spacing-xs);
+  border-radius: var(--radius-pill);
+  background-color: var(--action-primary);
+  color: var(--action-on-primary);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: var(--fw-bold);
 }
 
 .site-header__actions {
@@ -74,6 +100,7 @@
 }
 
 .site-header__mobile-bookings {
+  position: relative;
   display: none;
   align-items: center;
   justify-content: center;
@@ -81,6 +108,11 @@
   min-height: var(--size-touch);
   color: var(--text-primary);
   border-radius: var(--radius-control);
+  transition: background-color var(--transition-fast);
+}
+
+.site-header__mobile-bookings:hover {
+  background-color: var(--bg-hover);
 }
 
 .site-header__mobile-bookings:focus-visible {
@@ -91,6 +123,22 @@
 .site-header__mobile-icon {
   width: var(--layout-icon-md);
   height: var(--layout-icon-md);
+}
+
+.site-header__mobile-badge {
+  position: absolute;
+  top: var(--spacing-xs);
+  right: var(--spacing-xs);
+  min-width: var(--layout-icon-sm);
+  height: var(--layout-icon-sm);
+  padding: 0 var(--layout-space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--action-primary);
+  color: var(--action-on-primary);
+  font-size: var(--fs-12);
+  line-height: var(--layout-icon-sm);
+  font-weight: var(--fw-bold);
+  text-align: center;
 }
 
 @media (max-width: 768px) {

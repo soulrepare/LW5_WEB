@@ -1,16 +1,19 @@
+import type { CSSProperties } from 'react';
 import './TabBar.css';
 
 export type TabKey = 'home' | 'schedule' | 'bookings' | 'contacts';
 
 export interface TabBarProps {
   active?: TabKey;
+  bookingsCount?: number;
+  onNavigate?: (tab: TabKey) => void;
 }
 
 const TABS: { key: TabKey; label: string; href: string }[] = [
-  { key: 'home', label: 'Головна', href: '#top' },
-  { key: 'schedule', label: 'Розклад', href: '#popular-classes' },
-  { key: 'bookings', label: 'Мої бронювання', href: '#how-it-works' },
-  { key: 'contacts', label: 'Контакти', href: '#footer' },
+  { key: 'home', label: 'Головна', href: '#/' },
+  { key: 'schedule', label: 'Розклад', href: '#/schedule' },
+  { key: 'bookings', label: 'Мої бронювання', href: '#/bookings' },
+  { key: 'contacts', label: 'Контакти', href: '#/contacts' },
 ];
 
 function TabIcon({ tab }: { tab: TabKey }) {
@@ -58,20 +61,53 @@ function TabIcon({ tab }: { tab: TabKey }) {
   }
 }
 
-/** Matches Figma component: Tab Bar (02 Components). Visible on mobile ≤ 768px, touch target ≥ 44px. */
-export function TabBar({ active = 'home' }: TabBarProps) {
+/** Matches Figma component: Tab Bar (02 Components) with animated sliding indicator. */
+export function TabBar({
+  active = 'home',
+  bookingsCount = 0,
+  onNavigate,
+}: TabBarProps) {
+  const activeIndex = Math.max(
+    0,
+    TABS.findIndex((t) => t.key === active),
+  );
+
+  const trackStyle = {
+    '--tab-index': activeIndex,
+  } as CSSProperties;
+
   return (
-    <nav className="tab-bar" aria-label="Мобільна навігація">
+    <nav className="tab-bar" aria-label="Мобільна навігація" style={trackStyle}>
+      <span className="tab-bar__indicator" aria-hidden="true">
+        <span className="tab-bar__indicator-line" />
+      </span>
+
       {TABS.map((tab) => {
         const isActive = active === tab.key;
+        const showBadge = tab.key === 'bookings' && bookingsCount > 0;
         return (
           <a
             key={tab.key}
             href={tab.href}
             className={`tab-bar__item ${isActive ? 'tab-bar__item--active' : ''}`.trim()}
             aria-current={isActive ? 'page' : undefined}
+            onClick={(event) => {
+              if (!onNavigate) return;
+              event.preventDefault();
+              onNavigate(tab.key);
+            }}
           >
-            <TabIcon tab={tab.key} />
+            <span className="tab-bar__icon-wrap">
+              <TabIcon tab={tab.key} />
+              {showBadge && (
+                <span
+                  className="tab-bar__badge"
+                  aria-label={`${bookingsCount} бронювань`}
+                >
+                  {bookingsCount}
+                </span>
+              )}
+            </span>
             <span className="tab-bar__label">{tab.label}</span>
           </a>
         );

@@ -1,14 +1,26 @@
+import type { MouseEvent } from 'react';
 import { Logo } from '../../ui';
 import './Footer.css';
 
+export interface FooterProps {
+  onNavigate?: (target: 'home' | 'schedule' | 'bookings' | 'contacts') => void;
+}
+
 /** Matches Figma component: Footer (02 Components). Desktop 3 columns, Mobile 1 column. */
-export function Footer() {
+export function Footer({ onNavigate }: FooterProps) {
+  const go = (target: 'home' | 'schedule' | 'bookings' | 'contacts') =>
+    (event: MouseEvent<HTMLAnchorElement>) => {
+      if (!onNavigate) return;
+      event.preventDefault();
+      onNavigate(target);
+    };
+
   return (
     <footer id="footer" className="site-footer">
       <div className="site-footer__inner">
         <div className="site-footer__grid">
           <div className="site-footer__brand">
-            <Logo />
+            <Logo href="#/" onClick={go('home')} />
             <p className="site-footer__about">
               Бронювання занять у спортзалі онлайн: йога, кросфіт, плавання й
               тренажерна зона. Оберіть час за хвилину — без дзвінків.
@@ -19,17 +31,17 @@ export function Footer() {
             <h2 className="site-footer__heading">РОЗДІЛИ</h2>
             <ul className="site-footer__list">
               <li>
-                <a className="site-footer__link" href="#popular-classes">
+                <a className="site-footer__link" href="#/schedule" onClick={go('schedule')}>
                   Розклад
                 </a>
               </li>
               <li>
-                <a className="site-footer__link" href="#how-it-works">
+                <a className="site-footer__link" href="#/bookings" onClick={go('bookings')}>
                   Мої бронювання
                 </a>
               </li>
               <li>
-                <a className="site-footer__link" href="#footer">
+                <a className="site-footer__link" href="#/contacts" onClick={go('contacts')}>
                   Контакти
                 </a>
               </li>
