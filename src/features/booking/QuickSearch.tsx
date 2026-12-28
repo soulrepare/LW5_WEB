@@ -1,13 +1,16 @@
 import { useState } from 'react';
+import type { FormEvent } from 'react';
 import { Button, Select } from '../../shared/ui';
 import type { SelectOption } from '../../shared/ui';
 import './QuickSearch.css';
 
 const CLASS_TYPES: SelectOption[] = [
+  { value: 'all', label: 'Усі напрями' },
   { value: 'yoga', label: 'Йога' },
   { value: 'crossfit', label: 'Кросфіт' },
   { value: 'swimming', label: 'Плавання' },
   { value: 'gym', label: 'Тренажерна зона' },
+  { value: 'pilates', label: 'Пілатес' },
 ];
 
 const DATES: SelectOption[] = [
@@ -32,9 +35,12 @@ export function QuickSearch({ onSearch }: QuickSearchProps) {
   const [date, setDate] = useState('today');
   const [time, setTime] = useState('any');
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    onSearch?.({ type, date, time });
+    if (onSearch) {
+      onSearch({ type, date, time });
+      return;
+    }
     const target = document.getElementById('popular-classes');
     target?.scrollIntoView({ behavior: 'smooth' });
   };

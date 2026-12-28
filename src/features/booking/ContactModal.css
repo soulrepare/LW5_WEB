@@ -1,0 +1,40 @@
+.contact-modal__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-space-2);
+  padding: var(--spacing-md);
+  background-color: var(--bg-subtle);
+  border: var(--bw-1) solid var(--border-default);
+  border-radius: var(--radius-control);
+}
+
+.contact-modal__summary-title {
+  font-size: var(--fs-18);
+  line-height: var(--lh-24);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.contact-modal__summary-meta {
+  font-size: var(--fs-14);
+  line-height: var(--lh-20);
+  color: var(--text-secondary);
+}
+
+.contact-modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.contact-modal__agree {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.contact-modal__error {
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  color: var(--input-error-text);
+}

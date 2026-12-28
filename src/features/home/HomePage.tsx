@@ -4,7 +4,19 @@ import { PopularClasses } from '../classes/PopularClasses';
 import { HowItWorks } from '../onboarding/HowItWorks';
 import './HomePage.css';
 
-export function HomePage() {
+export interface HomePageProps {
+  getBookedCount?: (sessionId: string) => number;
+  onSearch?: (filters: { type: string; date: string; time: string }) => void;
+  onOpenSchedule?: () => void;
+  onSelectClass?: (id: string) => void;
+}
+
+export function HomePage({
+  getBookedCount,
+  onSearch,
+  onOpenSchedule,
+  onSelectClass,
+}: HomePageProps) {
   return (
     <main id="top" className="home-page">
       <section className="hero" aria-labelledby="hero-heading">
@@ -18,7 +30,7 @@ export function HomePage() {
               Оберіть напрям, дату й час — і місце за вами. Без дзвінків і черг,
               з підтвердженням одразу після бронювання.
             </p>
-            <QuickSearch />
+            <QuickSearch onSearch={onSearch} />
           </div>
 
           <figure className="hero__media">
@@ -31,7 +43,11 @@ export function HomePage() {
         </div>
       </section>
 
-      <PopularClasses />
+      <PopularClasses
+        getBookedCount={getBookedCount}
+        onOpenSchedule={onOpenSchedule}
+        onSelectClass={onSelectClass}
+      />
       <HowItWorks />
     </main>
   );

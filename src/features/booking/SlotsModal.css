@@ -1,0 +1,55 @@
+.slots-modal__subtitle {
+  font-size: var(--fs-14);
+  line-height: var(--lh-20);
+  color: var(--text-secondary);
+}
+
+.slots-modal__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.slots-modal__label {
+  font-size: var(--fs-14);
+  line-height: var(--lh-20);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.slots-modal__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.slots-modal__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background-color: var(--bg-subtle);
+  border: var(--bw-1) solid var(--border-default);
+  border-radius: var(--radius-control);
+}
+
+.slots-modal__summary-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--layout-space-2);
+}
+
+.slots-modal__summary-title {
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.slots-modal__summary-meta {
+  font-size: var(--fs-14);
+  line-height: var(--lh-20);
+  color: var(--text-secondary);
+}

@@ -31,6 +31,25 @@
   gap: var(--spacing-lg);
 }
 
+.popular-classes__card-link {
+  display: flex;
+  border-radius: var(--card-radius);
+  transition: transform var(--transition-fast);
+}
+
+.popular-classes__card-link > .class-card {
+  width: 100%;
+}
+
+.popular-classes__card-link:hover {
+  transform: translateY(calc(var(--motion-shift-sm) * -1));
+}
+
+.popular-classes__card-link:focus-visible {
+  outline: var(--bw-2) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
 .popular-classes__cta-mobile {
   display: none;
 }
