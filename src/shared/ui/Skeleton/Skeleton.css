@@ -1,0 +1,49 @@
+@keyframes skeletonPulse {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.skeleton {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background-color: var(--skeleton-base);
+  border-radius: var(--skeleton-radius);
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--skeleton-highlight) 50%,
+    transparent 100%
+  );
+  animation: skeletonPulse var(--anim-shimmer);
+}
+
+.skeleton--line {
+  width: 100%;
+  height: var(--layout-skel-line-h);
+  border-radius: var(--radius-pill);
+}
+
+.skeleton--block {
+  width: 100%;
+  height: var(--layout-skel-block-h);
+  border-radius: var(--card-radius);
+}
+
+.skeleton--circle {
+  width: var(--layout-skel-circle-size);
+  height: var(--layout-skel-circle-size);
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}

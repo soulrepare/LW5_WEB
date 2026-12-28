@@ -128,6 +128,12 @@
   --bw-2: 2px;
   --focus-offset: 2px;
   --transition-fast: 150ms ease;
+  --transition-med: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-indicator: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-modal: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  --anim-shimmer: 1.4s ease-in-out infinite;
+  --motion-shift-sm: 2px;
+  --motion-shift-md: 8px;
 
   /* Layout metrics matching Figma 03 Desktop (1440 px) & 04 Mobile (360 px) */
   --layout-page-max: 1440px;
@@ -139,12 +145,34 @@
   --layout-hero-left-w: 624px;
   --layout-card-media-h: 160px;
   --layout-card-media-mobile-h: 160px;
+  --layout-row-media-w: 160px;
+  --layout-row-media-h: 104px;
+  --layout-filters-w: 280px;
+  --layout-sort-w: 240px;
+  --layout-class-media-h: 340px;
+  --layout-class-media-mobile-h: 192px;
+  --layout-sessions-w: 400px;
+  --layout-confirm-max: 640px;
+  --layout-modal-max-w: 560px;
+  --layout-modal-handle-w: 40px;
+  --layout-modal-handle-h: 4px;
+  --layout-empty-max: 520px;
+  --layout-empty-icon-size: 72px;
+  --layout-empty-icon-glyph: 28px;
+  --layout-skel-line-h: 16px;
+  --layout-skel-title-h: 24px;
+  --layout-skel-btn-h: 44px;
+  --layout-skel-btn-w: 112px;
+  --layout-skel-tag-w: 84px;
+  --layout-skel-block-h: 160px;
+  --layout-skel-circle-size: 48px;
   --layout-nav-mobile-h: 56px;
   --layout-tabbar-h: 64px;
   --layout-logo-mark-w: 36px;
   --layout-logo-mark-h: 24px;
   --layout-icon-sm: 16px;
   --layout-icon-md: 20px;
+  --layout-icon-lg: 24px;
   --layout-footer-brand-w: 360px;
   --layout-footer-col-gap: 64px;
   --layout-tag-min-h: 28px;
@@ -153,6 +181,7 @@
   --layout-space-2: 2px;
   --z-sticky: 20;
   --z-tabbar: 30;
+  --z-modal: 50;
   --shadow-none: none;
 }
 

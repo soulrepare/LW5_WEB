@@ -1,13 +1,14 @@
+import type { MouseEvent } from 'react';
 import './Logo.css';
 
 export interface LogoProps {
   href?: string;
-  onClick?: () => void;
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
   className?: string;
 }
 
 /** Matches Figma component: Logo (02 Components). Vector dumbbell mark uses currentColor. */
-export function Logo({ href = '#top', onClick, className = '' }: LogoProps) {
+export function Logo({ href = '#/', onClick, className = '' }: LogoProps) {
   return (
     <a
       href={href}
