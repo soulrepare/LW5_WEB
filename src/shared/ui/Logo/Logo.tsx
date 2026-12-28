@@ -14,7 +14,7 @@ export function Logo({ href = '#/', onClick, className = '' }: LogoProps) {
       href={href}
       onClick={onClick}
       className={`logo ${className}`.trim()}
-      aria-label="Еталон — на головну"
+      aria-label="Еталон - на головну"
     >
       <svg
         className="logo__mark"

@@ -23,7 +23,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <Logo href="#/" onClick={go('home')} />
             <p className="site-footer__about">
               Бронювання занять у спортзалі онлайн: йога, кросфіт, плавання й
-              тренажерна зона. Оберіть час за хвилину — без дзвінків.
+              тренажерна зона. Оберіть час за хвилину - без дзвінків.
             </p>
           </div>
 
